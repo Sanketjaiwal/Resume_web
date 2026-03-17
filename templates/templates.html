@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Templates - Resume-Web{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-blue-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Professional Resume Templates</h1>
+        <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+            Choose from our collection of ATS-friendly templates designed to get you noticed
+        </p>
+    </div>
+</div>
+
+<!-- Template Categories -->
+<div class="py-8 bg-white border-b sticky top-0 z-10 bg-opacity-90 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="filterTemplates('all')" class="px-4 py-2 bg-blue-500 text-white rounded-full font-medium category-btn active">All Templates</button>
+            <button onclick="filterTemplates('modern')" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 category-btn">Modern</button>
+            <button onclick="filterTemplates('creative')" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 category-btn">Creative</button>
+            <button onclick="filterTemplates('executive')" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 category-btn">Executive</button>
+            <button onclick="filterTemplates('minimalist')" class="px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 category-btn">Minimalist</button>
+        </div>
+    </div>
+</div>
+
+<!-- Templates Grid -->
+<div class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="templates-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Templates will be dynamically inserted here -->
+        </div>
+
+        <div class="text-center mt-12">
+            <button id="load-more" class="bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 px-6 py-3 rounded-full font-medium transition-colors">
+                Load More Templates
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Template Features -->
+<div class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Why Our Templates Stand Out</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Professionally designed to help you make the best impression
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">ATS Optimized</h3>
+                <p class="text-gray-600">
+                    Our templates are designed to pass through Applicant Tracking Systems used by most employers.
+                </p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Industry Specific</h3>
+                <p class="text-gray-600">
+                    Choose from layouts optimized for different fields like tech, creative, business, and more.
+                </p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Multiple Formats</h3>
+                <p class="text-gray-600">
+                    Download your resume as PDF, Word doc, or plain text with perfect formatting.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="py-16 bg-blue-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold mb-6">Ready to Create Your Resume?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+            Select a template and start building your professional resume in minutes
+        </p>
+        <a href="#templates-container" class="inline-block bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-full text-lg font-medium transition-colors">
+            Browse Templates
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Template data with actual image paths
+const templates = [
+    {
+        id: 'classic',
+        name: 'Classic',
+        category: 'all',
+        description: 'Traditional layout that works for all industries',
+        image: "{{ url_for('static', filename='images/templates/classic.jpg') }}",
+        features: ['ATS-friendly', 'Single column', 'Professional']
+    },
+    {
+        id: 'modern',
+        name: 'Modern',
+        category: 'modern',
+        description: 'Clean two-column design with contemporary style',
+        image: "{{ url_for('static', filename='images/templates/modern.jpg') }}",
+        features: ['Two columns', 'Color accents', 'Skills-focused']
+    },
+    {
+        id: 'creative',
+        name: 'Creative',
+        category: 'creative',
+        description: 'For design and creative professionals',
+        image: "{{ url_for('static', filename='images/templates/creative.jpg') }}",
+        features: ['Portfolio-ready', 'Visual elements', 'Unique layout']
+    },
+    {
+        id: 'executive',
+        name: 'Executive',
+        category: 'executive',
+        description: 'Sophisticated layout for senior professionals',
+        image: "{{ url_for('static', filename='images/templates/executive.jpg') }}",
+        features: ['Elegant design', 'Leadership focus', 'Detailed experience']
+    },
+    {
+        id: 'minimalist',
+        name: 'Minimalist',
+        category: 'minimalist',
+        description: 'Clean and simple with maximum readability',
+        image: "{{ url_for('static', filename='images/templates/minimalist.jpg') }}",
+        features: ['White space', 'Simple typography', 'Content-focused']
+    },
+    {
+        id: 'functional',
+        name: 'Functional',
+        category: 'modern',
+        description: 'Emphasizes skills and achievements',
+        image: "{{ url_for('static', filename='images/templates/functional.jpg') }}",
+        features: ['Skills-first', 'Achievement highlights', 'Modern layout']
+    },
+    {
+        id: 'technical',
+        name: 'Technical',
+        category: 'modern',
+        description: 'Ideal for engineers and developers',
+        image: "{{ url_for('static', filename='images/templates/technical.jpg') }}",
+        features: ['Project showcase', 'Skills matrix', 'Code-friendly']
+    },
+    {
+        id: 'academic',
+        name: 'Academic',
+        category: 'executive',
+        description: 'For researchers and academic professionals',
+        image: "{{ url_for('static', filename='images/templates/academic.jpg') }}",
+        features: ['Publications section', 'Detailed education', 'Research focus']
+    }
+];
+
+// Initial load
+document.addEventListener('DOMContentLoaded', function() {
+    renderTemplates('all');
+    
+    // Add click handler for load more button
+    document.getElementById('load-more').addEventListener('click', function() {
+        // Simulate loading more templates
+        const moreTemplates = [
+            {
+                id: 'international',
+                name: 'International',
+                category: 'all',
+                description: 'Designed for global job applications',
+                image: "{{ url_for('static', filename='images/templates/international.jpg') }}",
+                features: ['Multi-language', 'Global standards', 'Versatile']
+            },
+            {
+                id: 'chronological',
+                name: 'Chronological',
+                category: 'all',
+                description: 'Traditional work history format',
+                image: "{{ url_for('static', filename='images/templates/chronological.jpg') }}",
+                features: ['Time-based', 'Career progression', 'Standard format']
+            }
+        ];
+        
+        moreTemplates.forEach(template => {
+            templates.push(template);
+        });
+        
+        renderTemplates(currentCategory);
+        this.textContent = 'No More Templates';
+        this.disabled = true;
+    });
+});
+
+let currentCategory = 'all';
+
+// Filter templates by category
+function filterTemplates(category) {
+    currentCategory = category;
+    renderTemplates(category);
+    
+    // Update active button
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-blue-500', 'text-white');
+        btn.classList.add('border', 'border-gray-300', 'hover:bg-gray-50');
+    });
+    
+    // Set active class on clicked button
+    event.target.classList.add('active', 'bg-blue-500', 'text-white');
+    event.target.classList.remove('border', 'border-gray-300', 'hover:bg-gray-50');
+    
+    // Scroll to templates section
+    document.getElementById('templates-container').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Render templates based on category
+function renderTemplates(category) {
+    const container = document.getElementById('templates-container');
+    container.innerHTML = '';
+    
+    const filteredTemplates = category === 'all' 
+        ? templates 
+        : templates.filter(t => t.category === category);
+    
+    filteredTemplates.forEach(template => {
+        const templateElement = document.createElement('div');
+        templateElement.className = 'border rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow flex flex-col';
+        templateElement.innerHTML = `
+            <div class="h-80 bg-gray-100 overflow-hidden relative group">
+                <img src="${template.image}" alt="${template.name} Template" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+                <div class="flex-grow">
+                    <h3 class="text-xl font-semibold mb-2">${template.name}</h3>
+                    <p class="text-gray-600 mb-4">${template.description}</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        ${template.features.map(feature => `
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">${feature}</span>
+                        `).join('')}
+                    </div>
+                </div>
+                <a href="{{ url_for('editor') }}?template=${template.id}" class="mt-4 block w-full text-center bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-md font-medium transition-colors">
+                    Use This Template
+                </a>
+            </div>
+        `;
+        container.appendChild(templateElement);
+    });
+    
+    // Hide load more button if filtered view
+    const loadMoreBtn = document.getElementById('load-more');
+    if (category !== 'all') {
+        loadMoreBtn.classList.add('hidden');
+    } else {
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = 'Load More Templates';
+        loadMoreBtn.disabled = false;
+    }
+}
+
+// Add smooth scroll to all links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Resume-Web{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <!-- Profile Header with Settings Dropdown -->
+    <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+        <div>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+                User Profile
+            </h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                Personal details and resume history
+            </p>
+        </div>
+        
+        <!-- Settings Dropdown -->
+        <div class="relative">
+            <button id="settings-button" class="p-2 text-gray-500 hover:text-gray-700 rounded-full hover:bg-gray-100 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+            
+            <!-- Dropdown menu -->
+            <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200">
+                <button id="update-profile-btn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    Update Profile
+                </button>
+                <button id="change-password-btn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    Change Password
+                </button>
+                <button id="delete-account-btn" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                    Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 py-5 sm:p-0">
+        <dl class="sm:divide-y sm:divide-gray-200">
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Full name
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ current_user.name }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Email address
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ current_user.email }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Member since
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ current_user.created_at.strftime('%B %d, %Y') }}
+                </dd>
+            </div>
+        </dl>
+    </div>
+</div>
+
+
+<!-- Saved Resumes Section -->
+<div class="mt-8">
+    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">
+        My Resumes
+    </h3>
+    
+    {% if resumes %}
+    <div class="bg-white shadow overflow-hidden sm:rounded-md">
+        <ul class="divide-y divide-gray-200">
+            {% for resume in resumes %}
+            <li>
+                <div class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-blue-600 truncate">
+                            {{ resume.template_id|capitalize }} Resume
+                        </p>
+                        <div class="ml-2 flex-shrink-0 flex">
+                            <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                Saved
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-2 sm:flex sm:justify-between">
+                        <div class="sm:flex">
+                            <p class="flex items-center text-sm text-gray-500">
+                                <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                                </svg>
+                                Created on {{ resume.created_at.strftime('%B %d, %Y') }}
+                            </p>
+                        </div>
+                        <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
+                            <a href="{{ url_for('editor', resume_id=resume.id) }}" class="text-blue-600 hover:text-blue-500 mr-4">
+                                Edit 
+                            </a>
+                            {% if resume.image_path %}
+                            <a href="{{ url_for('download_resume', resume_id=resume.id) }}" class="text-blue-600 hover:text-blue-500 mr-4">
+                                Download
+                            </a>
+                            {% endif %}
+                            <button onclick="deleteResume({{ resume.id }})" class="text-red-600 hover:text-red-500">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {% if resume.image_path %}
+                    <div class="mt-4">
+                        <img src="{{ url_for('static', filename='uploads/' + resume.image_path) }}" 
+                             alt="Resume Preview" 
+                             class="max-w-xs border border-gray-200">
+                    </div>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:p-6 text-center">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+                No resumes saved yet
+            </h3>
+            <div class="mt-2 max-w-xl text-sm text-gray-500">
+                <p>
+                    Get started by creating your first resume using one of our professional templates.
+                </p>
+            </div>
+            <div class="mt-5">
+                <a href="{{ url_for('templates') }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Browse Templates
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Update Profile Modal -->
+<div id="update-profile-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+    <div class="px-6 py-4 border-b">
+      <h3 class="text-xl font-semibold text-gray-900">Update Profile</h3>
+    </div>
+    
+    <div class="px-6 py-4">
+      <form id="update-profile-form" method="POST" action="{{ url_for('update_profile') }}">
+        <div class="mb-4">
+          <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+          <input type="text" id="name" name="name" value="{{ current_user.name }}"
+                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div class="flex justify-end space-x-3">
+          <button type="button" id="close-update-profile" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+            Update
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div id="change-password-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+    <div class="px-6 py-4 border-b">
+      <h3 class="text-xl font-semibold text-gray-900">Change Password</h3>
+    </div>
+    
+    <div class="px-6 py-4">
+      <form id="change-password-form" method="POST" action="{{ url_for('change_password') }}">
+        <div class="space-y-4">
+          <div>
+            <label for="current_password" class="block text-sm font-medium text-gray-700">Current Password</label>
+            <div class="relative mt-1">
+              <input type="password" id="current_password" name="current_password" required
+                     class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10">
+              <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 toggle-password" data-target="current_password">
+                <svg id="current_password_icon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="new_password" class="block text-sm font-medium text-gray-700">New Password</label>
+            <div class="relative mt-1">
+              <input type="password" id="new_password" name="new_password" required
+                     class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10">
+              <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 toggle-password" data-target="new_password">
+                <svg id="new_password_icon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="confirm_password" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
+            <div class="relative mt-1">
+              <input type="password" id="confirm_password" name="confirm_password" required
+                     class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10">
+              <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 toggle-password" data-target="confirm_password">
+                <svg id="confirm_password_icon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end space-x-3">
+          <button type="button" id="close-change-password" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+            Change Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Account Modal -->
+<div id="delete-account-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+    <div class="px-6 py-4 border-b">
+      <h3 class="text-xl font-semibold text-gray-900">Delete Account</h3>
+    </div>
+    
+    <div class="px-6 py-4">
+      <p class="text-gray-700 mb-4">Are you sure you want to delete your account? This will permanently remove all your data.</p>
+      
+      <form id="delete-account-form" method="POST" action="{{ url_for('delete_account') }}">
+        <div class="mb-4">
+          <label for="confirm_password_delete" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+          <div class="relative mt-1">
+            <input type="password" id="confirm_password_delete" name="password" required
+                   class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10">
+            <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700 toggle-password" data-target="confirm_password_delete">
+              <svg id="confirm_password_delete_icon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="flex justify-end space-x-3">
+          <button type="button" id="cancel-delete" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700">
+            Delete Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Settings dropdown functionality
+  const settingsButton = document.getElementById('settings-button');
+  const settingsDropdown = document.getElementById('settings-dropdown');
+  
+  // Toggle dropdown visibility
+  settingsButton.addEventListener('click', function(e) {
+    e.stopPropagation();
+    settingsDropdown.classList.toggle('hidden');
+  });
+  
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function() {
+    settingsDropdown.classList.add('hidden');
+  });
+  
+  // Modal triggers from dropdown
+  const updateProfileBtn = document.getElementById('update-profile-btn');
+  const changePasswordBtn = document.getElementById('change-password-btn');
+  const deleteAccountBtn = document.getElementById('delete-account-btn');
+  
+  updateProfileBtn.addEventListener('click', function() {
+    document.getElementById('update-profile-modal').classList.remove('hidden');
+    settingsDropdown.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  
+  changePasswordBtn.addEventListener('click', function() {
+    document.getElementById('change-password-modal').classList.remove('hidden');
+    settingsDropdown.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  
+  deleteAccountBtn.addEventListener('click', function() {
+    document.getElementById('delete-account-modal').classList.remove('hidden');
+    settingsDropdown.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  
+  // Close modals
+  function setupModalClose(modalId, closeButtonId) {
+    const modal = document.getElementById(modalId);
+    const closeButton = document.getElementById(closeButtonId);
+    
+    if (closeButton) {
+      closeButton.addEventListener('click', function() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+    }
+    
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+  
+  // Setup close for all modals
+  setupModalClose('update-profile-modal', 'close-update-profile');
+  setupModalClose('change-password-modal', 'close-change-password');
+  setupModalClose('delete-account-modal', 'cancel-delete');
+  
+  // Form validations
+  const updateProfileForm = document.getElementById('update-profile-form');
+  if (updateProfileForm) {
+    updateProfileForm.addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      
+      if (!name) {
+        e.preventDefault();
+        alert('Please enter your name');
+        return;
+      }
+    });
+  }
+
+  const changePasswordForm = document.getElementById('change-password-form');
+  if (changePasswordForm) {
+    changePasswordForm.addEventListener('submit', function(e) {
+      const currentPassword = document.getElementById('current_password').value.trim();
+      const newPassword = document.getElementById('new_password').value.trim();
+      const confirmPassword = document.getElementById('confirm_password').value.trim();
+      
+      if (!currentPassword || !newPassword || !confirmPassword) {
+        e.preventDefault();
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      if (newPassword !== confirmPassword) {
+        e.preventDefault();
+        alert('New passwords do not match');
+        return;
+      }
+      
+      if (newPassword.length < 8) {
+        e.preventDefault();
+        alert('Password must be at least 8 characters');
+        return;
+      }
+    });
+  }
+
+  // Delete account form handling
+  const deleteAccountForm = document.getElementById('delete-account-form');
+  if (deleteAccountForm) {
+    deleteAccountForm.addEventListener('submit', function(e) {
+      const password = document.getElementById('confirm_password_delete').value.trim();
+      
+      if (!password) {
+        e.preventDefault();
+        alert('Please enter your password to confirm account deletion');
+        return;
+      }
+      
+      if (!confirm('This will permanently delete your account and all data. Are you sure?')) {
+        e.preventDefault();
+      }
+    });
+  }
+
+  // Toggle password visibility - updated implementation
+  document.querySelectorAll('.toggle-password').forEach(button => {
+    button.addEventListener('click', function() {
+      const targetId = this.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      const icon = document.getElementById(`${targetId}_icon`);
+      
+      // Toggle input type
+      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+      input.setAttribute('type', type);
+      
+      // Toggle eye icon
+      if (type === 'text') {
+        // Show eye-slash icon
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
+      } else {
+        // Show eye icon
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
+      }
+    });
+  });
+});
+
+// Delete resume function
+function deleteResume(resumeId) {
+    if (confirm('Are you sure you want to delete this resume?')) {
+        fetch(`/delete_resume/${resumeId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            } else {
+                alert('Error deleting resume: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error deleting resume');
+        });
+    }
+}
+</script>
+{% endblock %}
